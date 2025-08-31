@@ -1,0 +1,41 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome Bonus</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; background: #f5f5f5; margin: 0; padding: 0; }
+        .container { max-width: 400px; margin: 80px auto; background: #fff; border-radius: 12px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); padding: 20px; }
+        h1 { color: #333; }
+        .btn { display: inline-block; margin: 15px 0; padding: 12px 20px; background: #007bff; color: #fff; border: none; border-radius: 8px; font-size: 18px; text-decoration: none; cursor: pointer; }
+        .btn:hover { background: #0056b3; }
+        .balance { font-size: 24px; margin: 20px 0; color: #28a745; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎉 Welcome Bonus 🎉</h1>
+        <p>Claim your random starting bonus now!</p>
+        <div class="balance">₹0</div>
+        <button class="btn" onclick="claimBonus()">Claim Bonus</button>
+        <a href="https://t.me/Ysbhai99" class="btn" target="_blank">Join Telegram</a>
+        <p id="status" style="margin-top:20px; color:#555;"></p>
+    </div>
+
+<script>
+    let claimed = false;
+    function claimBonus() {
+        if(claimed) {
+            document.getElementById('status').innerText = 'Bonus already claimed!';
+            return;
+        }
+        let bonus = Math.floor(Math.random() * (500 - 10 + 1)) + 10;
+        document.querySelector('.balance').innerText = '₹' + bonus;
+        document.getElementById('status').innerText = 'Bonus added to your account!';
+        claimed = true;
+    }
+</script>
+</body>
+</html>
